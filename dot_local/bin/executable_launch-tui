@@ -1,0 +1,4 @@
+#!/bin/bash
+# ABOUTME: Opens a terminal window running a command, with an app id derived from the command name.
+# ABOUTME: The app id is tui.NAME so window rules and launch-or-focus can find it.
+exec setsid uwsm-app -- xdg-terminal-exec --app-id=tui.$(basename "$1") -e "$1" "${@:2}"

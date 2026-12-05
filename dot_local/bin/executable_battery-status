@@ -1,0 +1,17 @@
+#!/bin/bash
+# ABOUTME: Prints battery percentage, time remaining or to full, and power draw using upower.
+# ABOUTME: Used by the battery notification keybinding and the waybar battery module.
+battery_info=$(upower -i "$(upower -e | grep BAT | head -n1)")
+
+percentage=$(awk '/percentage/ { print int($2); exit }' <<<"$battery_info")
+power_rate=$(awk '/energy-rate/ { printf "%.1f", $2; exit }' <<<"$battery_info")
+capacity=$(awk '/energy-full:/ { printf "%.0f", $2; exit }' <<<"$battery_info")
+state=$(awk '/state/ { print $2; exit }' <<<"$battery_info")
+
+if [[ $state == "charging" ]]; then
+  remaining=$(awk -F: '/time to full/ { gsub(/^ +/, "", $2); print $2; exit }' <<<"$battery_info")
+  echo "󰁹    Battery ${percentage}%  ·  ${remaining:-unknown} to full  ·   ${power_rate}W / ${capacity}Wh"
+else
+  remaining=$(awk -F: '/time to empty/ { gsub(/^ +/, "", $2); print $2; exit }' <<<"$battery_info")
+  echo "󰁹    Battery ${percentage}%  ·  ${remaining:-unknown} left  ·   ${power_rate}W / ${capacity}Wh"
+fi

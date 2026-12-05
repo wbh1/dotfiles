@@ -1,0 +1,4 @@
+#!/bin/bash
+# ABOUTME: Focuses the terminal window running a TUI command, or opens one with launch-tui.
+# ABOUTME: Usage: launch-or-focus-tui COMMAND [ARGS...]
+exec launch-or-focus "tui.$(basename "$1")" "launch-tui $*"

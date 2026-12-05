@@ -1,0 +1,54 @@
+#!/bin/bash
+# ABOUTME: Adjusts the keyboard backlight in steps, or turns it off and restores it.
+# ABOUTME: Usage: brightness-keyboard up | down | cycle | off | restore
+direction="${1:-up}"
+
+device=""
+for candidate in /sys/class/leds/*kbd_backlight*; do
+  if [[ -e $candidate ]]; then
+    device="$(basename "$candidate")"
+    break
+  fi
+done
+
+if [[ -z $device ]]; then
+  echo "No keyboard backlight device found" >&2
+  exit 1
+fi
+
+if [[ $direction == "off" ]]; then
+  brightnessctl -sd "$device" set 0 >/dev/null
+  exit 0
+elif [[ $direction == "restore" ]]; then
+  brightnessctl -rd "$device" >/dev/null
+  exit 0
+fi
+
+max_brightness="$(brightnessctl -d "$device" max)"
+current_brightness="$(brightnessctl -d "$device" get)"
+
+# Step by 10% of the maximum, or by 1 on keyboards with few levels
+step=$((max_brightness / 10))
+((step < 1)) && step=1
+
+if [[ $direction == "cycle" ]]; then
+  new_brightness=$((current_brightness + step))
+  ((new_brightness > max_brightness)) && new_brightness=0
+elif [[ $direction == "up" ]]; then
+  new_brightness=$((current_brightness + step))
+  ((new_brightness > max_brightness)) && new_brightness=$max_brightness
+else
+  new_brightness=$((current_brightness - step))
+  ((new_brightness < 0)) && new_brightness=0
+fi
+
+brightnessctl -d "$device" set "$new_brightness" >/dev/null
+
+percent=$((new_brightness * 100 / max_brightness))
+progress="$(awk -v p="$percent" 'BEGIN{printf "%.2f", p/100}')"
+[[ $progress == "0.00" ]] && progress="0.01"
+
+swayosd-focused \
+  --custom-icon keyboard-brightness-symbolic \
+  --custom-progress "$progress" \
+  --custom-progress-text "${percent}%"

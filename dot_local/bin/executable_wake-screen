@@ -1,0 +1,5 @@
+#!/bin/bash
+# ABOUTME: Turns the displays back on and restores the keyboard backlight.
+# ABOUTME: Used after unlocking and by hypridle when activity resumes.
+brightness-display on
+brightness-keyboard restore

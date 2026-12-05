@@ -1,0 +1,14 @@
+#!/bin/bash
+# ABOUTME: Opens EDITOR, inside a terminal window for terminal editors.
+# ABOUTME: Falls back to nvim when EDITOR is not installed.
+
+command -v "$EDITOR" >/dev/null || EDITOR=nvim
+
+case "$EDITOR" in
+nvim | vim | nano | micro | hx | helix | fresh)
+  exec launch-tui "$EDITOR" "$@"
+  ;;
+*)
+  exec setsid uwsm-app -- "$EDITOR" "$@"
+  ;;
+esac

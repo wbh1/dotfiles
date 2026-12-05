@@ -1,0 +1,19 @@
+#!/bin/bash
+# ABOUTME: Sets the power profile at login: performance on AC power when available, balanced otherwise.
+# ABOUTME: Runs once at session start.
+on_ac=false
+for supply in /sys/class/power_supply/*; do
+  [[ -r $supply/online && -r $supply/type ]] || continue
+  type=$(cat "$supply/type")
+  [[ $type == "Mains" || $type == "USB" ]] || continue
+  if [[ $(cat "$supply/online") == "1" ]]; then
+    on_ac=true
+    break
+  fi
+done
+
+if [[ $on_ac == "true" ]] && powerprofilesctl list | grep -q 'performance:'; then
+  powerprofilesctl set performance
+else
+  powerprofilesctl set balanced
+fi

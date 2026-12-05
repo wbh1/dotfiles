@@ -1,0 +1,25 @@
+#!/bin/bash
+# ABOUTME: Locks the screen with hyprlock, locks 1Password, and turns the displays off shortly after.
+# ABOUTME: Set LOCK_ONLY=true to lock without turning the displays off (used before suspend).
+if ! pidof hyprlock >/dev/null; then
+  (
+    hyprlock
+    wake-screen
+  ) &
+fi
+
+# Return to the first keyboard layout so the password is typed in it
+hyprctl switchxkblayout all 0 >/dev/null 2>&1
+
+if pgrep -x 1password >/dev/null; then
+  1password --lock &
+fi
+
+if [[ ${LOCK_ONLY:-false} != "true" ]]; then
+  (
+    sleep 3
+    pidof hyprlock >/dev/null || exit 0
+    brightness-keyboard off
+    brightness-display off
+  ) &
+fi
