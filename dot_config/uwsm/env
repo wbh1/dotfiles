@@ -1,11 +1,10 @@
 # Changes require a restart to take effect.
 
-# Ensure Omarchy bins are in the path
-export OMARCHY_PATH=$HOME/.local/share/omarchy
-export PATH=$OMARCHY_PATH/bin:$PATH
+# Make user scripts available to programs started by the compositor
+export PATH=$HOME/.local/bin:$PATH
 
 # Set default terminal and editor
 source ~/.config/uwsm/default
 
 # Activate mise if present on the system
-omarchy-cmd-present mise && eval "$(mise activate bash --shims)"
+command -v mise >/dev/null && eval "$(mise activate bash --shims)"

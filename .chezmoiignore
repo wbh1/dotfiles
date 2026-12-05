@@ -40,6 +40,10 @@ Library/
 .config/mimeapps.list
 .config/xdg-terminals.list
 .config/gtk-3.0/
+.config/mako/
+.config/alacritty/lumon.toml
+.config/ghostty/lumon.conf
+.local/bin/
 {{ end }}
 {{- if ne .envType "work" }}
 .config/mise/conf.d/work.toml

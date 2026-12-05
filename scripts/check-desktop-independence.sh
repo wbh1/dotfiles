@@ -89,7 +89,7 @@ while IFS= read -r file; do
       name=${name/#\~/$HOME}
       name=${name//\$HOME/$HOME}
       case $name in
-      \$* | '[['* | '{'* | '}'* | if | then | fi | else | for | do | done | while | case | esac | '(' | ')' | sleep) continue ;;
+      \$* | '[['* | '{'* | '}'* | if | then | fi | else | for | do | done | while | case | esac | '(' | ')' | sleep | activate) continue ;;
       esac
       if [[ $name == /* ]]; then
         [[ -x $name ]] || chezmoi source-path "$name" >/dev/null 2>&1 || missing+=("$file: $name")
