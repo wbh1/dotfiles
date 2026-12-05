@@ -28,6 +28,17 @@ Library/
 .config/lazygit/
 .config/espanso/
 .config/hypr/
+.config/waybar/
+.config/walker/
+.config/swayosd/
+.config/uwsm/
+.config/elephant/
+.config/environment.d/
+.config/fcitx5/
+.config/systemd/
+.config/mimeapps.list
+.config/xdg-terminals.list
+.config/gtk-3.0/
 {{ end }}
 {{- if ne .envType "work" }}
 .config/mise/conf.d/work.toml
