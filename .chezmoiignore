@@ -1,5 +1,6 @@
 README.md
 AGENTS.md
+scripts/
 
 .pi/agent/auth.json
 .pi/agent/mcp-oauth/
