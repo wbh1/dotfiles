@@ -1,0 +1,31 @@
+# Personal Noctalia overrides. Noctalia merges every *.toml in this folder in
+# name order, so this file layers on top of CachyOS's config.toml (which stays
+# unmanaged). Changes made in Noctalia's settings GUI land in
+# ~/.local/state/noctalia/settings.toml and win over both.
+
+# Idle, matching the old hypridle setup: lock at 5 minutes, screen off soon after.
+[idle.behavior.lock]
+enabled = true
+action  = "lock"
+timeout = 300
+
+[idle.behavior.screen-off]
+enabled = true
+action  = "screen_off"
+timeout = 330
+
+# Noctalia's lock screen doesn't know about 1Password, so lock it alongside.
+[idle.behavior.lock-1password]
+enabled = true
+action  = "command"
+timeout = 300
+command = "pgrep -x 1password >/dev/null && 1password --lock"
+
+# Locking before suspend (lid close, systemctl suspend) is Noctalia's default;
+# stated here so it doesn't silently change.
+[lockscreen]
+lock_before_suspend = true
+
+# Same wallpaper as before; the colour theme follows it in CachyOS's config.
+[wallpaper.default]
+path = "{{ .chezmoi.homeDir }}/.config/hypr/wallpaper.jpg"

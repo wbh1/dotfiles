@@ -1,4 +1,0 @@
-#!/bin/bash
-# ABOUTME: Runs swayosd-client on the currently focused monitor.
-# ABOUTME: All arguments are passed to swayosd-client.
-exec swayosd-client --monitor "$(hyprctl monitors -j | jq -r '.[] | select(.focused == true).name')" "$@"

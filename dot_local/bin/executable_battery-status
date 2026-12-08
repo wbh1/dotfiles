@@ -1,6 +1,6 @@
 #!/bin/bash
 # ABOUTME: Prints battery percentage, time remaining or to full, and power draw using upower.
-# ABOUTME: Used by the battery notification keybinding and the waybar battery module.
+# ABOUTME: Used by the battery notification keybinding.
 battery_info=$(upower -i "$(upower -e | grep BAT | head -n1)")
 
 percentage=$(awk '/percentage/ { print int($2); exit }' <<<"$battery_info")

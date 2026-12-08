@@ -1,12 +1,12 @@
 #!/bin/bash
-# ABOUTME: Cycles the default audio output between the available sinks and shows the choice on the OSD.
+# ABOUTME: Cycles the default audio output between the available sinks and shows the choice on Noctalia's OSD.
 # ABOUTME: Skips sinks whose ports are unavailable.
 
 sinks=$(pactl -f json list sinks | jq '[.[] | select((.ports | length == 0) or ([.ports[]? | .availability != "not available"] | any))]')
 sinks_count=$(echo "$sinks" | jq '. | length')
 
 if (( sinks_count == 0 )); then
-  swayosd-focused --custom-message "No audio devices found"
+  noctalia msg osd-show volume "No audio devices found"
   exit 1
 fi
 
@@ -41,22 +41,16 @@ next_sink_volume=$(echo "$next_sink" | jq -r \
 next_sink_is_muted=$(echo "$next_sink" | jq -r '.mute')
 
 if [[ $next_sink_is_muted = "true" ]] || (( next_sink_volume == 0 )); then
-  icon_state="muted"
-elif (( next_sink_volume <= 33 )); then
-  icon_state="low"
-elif (( next_sink_volume <= 66 )); then
-  icon_state="medium"
+  icon="volume"
+elif [[ $next_sink_name == bluez* ]]; then
+  icon="headphones"
 else
-  icon_state="high"
+  icon="device-speaker"
 fi
-
-next_sink_volume_icon="sink-volume-${icon_state}-symbolic"
 
 if [[ $next_sink_name != $current_sink_name ]]; then
   next_sink_wpid=$(echo "$next_sink" | jq -r '.properties."object.id"')
   wpctl set-default "$next_sink_wpid"
 fi
 
-swayosd-focused \
-  --custom-message "$next_sink_description" \
-  --custom-icon "$next_sink_volume_icon"
+noctalia msg osd-show "$icon" "$next_sink_description"

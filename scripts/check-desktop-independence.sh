@@ -1,12 +1,12 @@
 #!/bin/bash
 # ABOUTME: Verifies the desktop configs in the chezmoi source reference no Omarchy files or commands.
-# ABOUTME: Also checks that every command run by Hyprland, waybar, hypridle and user units resolves.
+# ABOUTME: Also checks that every command run by Hyprland's Lua config, Noctalia and user units resolves.
 set -uo pipefail
 
 SRC="${CHEZMOI_SOURCE:-$HOME/.local/share/chezmoi}"
 cd "$SRC" || exit 2
 
-CONFIG_DIRS=(hypr waybar walker uwsm elephant systemd mako swayosd alacritty ghostty environment.d)
+CONFIG_DIRS=(hypr noctalia vpn uwsm systemd alacritty ghostty environment.d)
 failures=0
 
 fail() {
@@ -47,15 +47,17 @@ RESOLVE_PATH="$SCRIPT_BIN:/usr/local/bin:/usr/bin"
 extract_commands() {
   local file=$1
   case $file in
-  */hypr/hypridle.conf)
-    grep -oP '^\s*(lock_cmd|before_sleep_cmd|after_sleep_cmd|on-timeout|on-resume)\s*=\s*\K[^#]*' "$file"
+  */hypr/*.lua)
+    # Command strings passed to exec(), app() and hl.exec_cmd(), in "...", '...' or [[...]].
+    grep -oP '\b(exec|app|exec_cmd)\(\s*(APP\s*\.\.\s*)?"\K(\\.|[^"\\])*' "$file"
+    grep -oP "\\b(exec|app|exec_cmd)\\(\\s*(APP\\s*\\.\\.\\s*)?'\\K[^']*" "$file"
+    grep -oP '\b(exec|app|exec_cmd)\(\s*\[\[\K.*?(?=\]\])' "$file"
+    # Command globals such as TERMINAL and BROWSER in variables.lua.
+    grep -oP '^\s*(TERMINAL|BROWSER)\s*=\s*(APP\s*\.\.\s*)?"\K[^"]*' "$file"
+    grep -q '\bnoctalia(' "$file" && echo noctalia
     ;;
-  */hypr/*.conf)
-    grep -oP '^\s*exec(-once)?\s*=\s*\K.*' "$file"
-    grep -oP '^\s*bind\w*\s*=.*?,\s*exec,\s*\K.*' "$file"
-    ;;
-  */waybar/config.jsonc)
-    grep -oP '"(on-click|on-click-right|exec)"\s*:\s*"\K(\\.|[^"\\])*' "$file"
+  */noctalia/*.toml)
+    grep -oP '^\s*(command|resume_command)\s*=\s*"\K(\\.|[^"\\])*' "$file"
     ;;
   */systemd/user/*.service)
     grep -oP '^ExecStart=\K.*' "$file"
@@ -98,7 +100,7 @@ while IFS= read -r file; do
       fi
     done < <(command_names "$line")
   done < <(extract_commands "$file")
-done < <(find "${paths[@]}" -type f \( -name '*.conf' -o -name '*.jsonc' -o -name '*.service' \) | sed "s#^#$SRC/#")
+done < <(find "${paths[@]}" -type f \( -name '*.lua' -o -name '*.toml' -o -name '*.service' \) | sed "s#^#$SRC/#")
 
 if ((${#missing[@]} > 0)); then
   printf '%s\n' "${missing[@]}" | sort -u

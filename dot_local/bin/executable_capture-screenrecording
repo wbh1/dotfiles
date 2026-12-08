@@ -116,7 +116,6 @@ start_screenrecording() {
 
   if kill -0 $pid 2>/dev/null; then
     echo "$filename" >"$RECORDING_FILE"
-    refresh_indicator
   fi
 }
 
@@ -129,8 +128,6 @@ stop_screenrecording() {
     sleep 0.1
     count=$((count + 1))
   done
-
-  refresh_indicator
 
   if pgrep -f "^gpu-screen-recorder" >/dev/null; then
     pkill -9 -f "^gpu-screen-recorder"
@@ -150,11 +147,6 @@ stop_screenrecording() {
   fi
 
   rm -f "$RECORDING_FILE"
-}
-
-# Tells the waybar recording indicator to update
-refresh_indicator() {
-  pkill -RTMIN+8 waybar
 }
 
 if pgrep -f "^gpu-screen-recorder" >/dev/null; then

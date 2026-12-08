@@ -1,10 +1,30 @@
-# Changes require a restart to take effect.
+# Session environment, read by uwsm before Hyprland starts.
+# Changes require logging out and back in.
+# This file replaces CachyOS's ~/.config/uwsm/env, so its cursor and Qt
+# settings are carried over below.
 
 # Make user scripts available to programs started by the compositor
 export PATH=$HOME/.local/bin:$PATH
 
 # Set default terminal and editor
 source ~/.config/uwsm/default
+
+# Cursor (CachyOS default theme)
+export HYPRCURSOR_THEME="Bibata-Modern-Ice"
+export HYPRCURSOR_SIZE=24
+export XCURSOR_THEME="Bibata-Modern-Ice"
+export XCURSOR_SIZE=24
+
+# Wayland first, X11 as fallback
+export GDK_BACKEND="wayland,x11,*"
+export QT_QPA_PLATFORM="wayland;xcb"
+export QT_QPA_PLATFORMTHEME="qt6ct"
+export MOZ_ENABLE_WAYLAND=1
+export ELECTRON_OZONE_PLATFORM_HINT=auto
+export OZONE_PLATFORM=wayland
+
+# Compose key sequences (compose:ralt in inputs.lua)
+export XCOMPOSEFILE="$HOME/.XCompose"
 
 # Activate mise if present on the system
 command -v mise >/dev/null && eval "$(mise activate bash --shims)"
