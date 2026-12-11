@@ -26,16 +26,13 @@
   "defaultThinkingLevel": "medium",
   "hideThinkingBlock": false,
   "enabledModels": [
-    "github-copilot/*",
-    "linode-inference/moonshotai/kimi*",
-    "linode-inference/google/gemma*"
+    "github-copilot/*"
   ],
   "subagents": {
     "defaultModel": "gpt-6-luna",
     "modelScope": {
       "enforce": true,
       "allow": [
-        "linode-inference/moonshotai/kimi-k2.6-nvfp4",
         "anthropic/claude-haiku-4-5",
         "anthropic/claude-opus-4-8",
         "github-copilot/claude-*",
