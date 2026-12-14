@@ -136,7 +136,7 @@ needed to complete the task properly. Only pause to ask for confirmation when:
 
 ## Version Control
 
-- If the project isn't in a git repo, STOP and ask permission to initialize one.
+- If the project isn't in a git repo, STOP and ask if one should be initialized.
 - YOU MUST STOP and ask how to handle uncommitted changes or untracked files
   when starting work. Suggest committing existing work first.
 - When starting work without a clear branch for the current task, YOU MUST
