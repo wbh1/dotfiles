@@ -123,16 +123,6 @@ needed to complete the task properly. Only pause to ask for confirmation when:
   refactored" "moved") or code. Comments should be evergreen and describe the
   code as it is. If you name something "new" or "enhanced" or "improved", you've
   probably made a mistake and MUST STOP and ask me what to do.
-- All code files MUST start with a brief 2-line comment explaining what the file
-  does. Each line MUST start with "ABOUTME: " to make them easily greppable.
-
-  Examples: // BAD: This uses Zod for validation instead of manual checking //
-  BAD: Refactored from the old validation system // BAD: Wrapper around MCP tool
-  protocol // GOOD: Executes tools with validated arguments
-
-  If you catch yourself writing "new", "old", "legacy", "wrapper", "unified", or
-  implementation details in names or comments, STOP and find a better name that
-  describes the thing's actual purpose.
 
 ## Version Control
 
