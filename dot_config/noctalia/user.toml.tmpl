@@ -26,6 +26,11 @@ command = "pgrep -x 1password >/dev/null && 1password --lock"
 [lockscreen]
 lock_before_suspend = true
 
+# Suspend from the session menu, launcher and IPC hibernates after the delay in
+# /etc/systemd/sleep.conf.d/hibernate.conf, like closing the lid on battery.
+[shell.session.power]
+suspend = "systemctl suspend-then-hibernate"
+
 # Same wallpaper as before; the colour theme follows it in CachyOS's config.
 [wallpaper.default]
 path = "{{ .chezmoi.homeDir }}/.config/hypr/wallpaper.jpg"
