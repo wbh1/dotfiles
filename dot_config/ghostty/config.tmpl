@@ -1,6 +1,4 @@
 {{ if eq .chezmoi.os "linux" }}
-config-file = ?"~/.config/ghostty/lumon.conf"
-
 # Fix general slowness on hyprland (https://github.com/ghostty-org/ghostty/discussions/3224)
 async-backend = epoll
 {{ else }}
