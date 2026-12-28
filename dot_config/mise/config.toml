@@ -65,6 +65,7 @@ yq = "4.52.4"
 pi = "latest"
 herdr = "latest"
 "aqua:nklmilojevic/sofka" = "latest"
+fnox = "latest"
 
 [settings]
 experimental = true
