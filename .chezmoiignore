@@ -1,5 +1,6 @@
 README.md
 AGENTS.md
+scripts/
 
 .pi/agent/auth.json
 .pi/agent/mcp-oauth/
@@ -28,6 +29,18 @@ Library/
 .config/lazygit/
 .config/espanso/
 .config/hypr/
+.config/noctalia/
+.config/vpn/
+.config/uwsm/
+.config/environment.d/
+.config/fcitx5/
+.config/systemd/
+.config/mimeapps.list
+.config/xdg-terminals.list
+.config/gtk-3.0/
+.config/alacritty/lumon.toml
+.config/ghostty/lumon.conf
+.local/bin/
 {{ end }}
 {{- if ne .envType "work" }}
 .config/mise/conf.d/work.toml

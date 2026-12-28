@@ -1,0 +1,4 @@
+#!/bin/bash
+# ABOUTME: Opens a floating terminal window running the given command line.
+# ABOUTME: The TUI.float app id is matched by the floating window rule.
+exec setsid uwsm-app -- xdg-terminal-exec --app-id=TUI.float --title=Terminal -e bash -c "$*"

@@ -1,0 +1,12 @@
+#!/bin/bash
+# ABOUTME: Locks 1Password and the session (Noctalia's lock screen).
+# ABOUTME: Bound to SUPER CTRL L; Noctalia's idle "command" behavior covers 1Password on idle.
+
+# Return to the first keyboard layout so the password is typed in it
+hyprctl switchxkblayout all 0 >/dev/null 2>&1
+
+if pgrep -x 1password >/dev/null; then
+  1password --lock &
+fi
+
+exec noctalia msg session lock

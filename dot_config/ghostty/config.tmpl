@@ -1,7 +1,4 @@
 {{ if eq .chezmoi.os "linux" }}
-# Omarchy settings
-config-file = ?"~/.config/omarchy/current/theme/ghostty.conf"
-
 # Fix general slowness on hyprland (https://github.com/ghostty-org/ghostty/discussions/3224)
 async-backend = epoll
 {{ else }}

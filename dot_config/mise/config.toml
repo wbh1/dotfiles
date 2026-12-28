@@ -32,7 +32,7 @@ starship = "latest"
 markdownlint-cli2 = "latest"
 fd = "latest"
 node = "24"
-1password = "latest"
+1password = { version = "latest", os = ["macos", "windows"] }
 github-cli = "latest"
 "pipx:ansible" = { version = "latest", uvx = "false", pipx_args = "--include-deps" }
 cheat = "latest"
@@ -65,6 +65,7 @@ yq = "4.52.4"
 pi = "latest"
 herdr = "latest"
 "aqua:nklmilojevic/sofka" = "latest"
+fnox = "latest"
 
 [settings]
 experimental = true
