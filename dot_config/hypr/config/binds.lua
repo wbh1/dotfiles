@@ -77,12 +77,12 @@ end
 ----------------------------------------------------------------------
 
 bind(M .. ' + Return', 'Terminal', exec(TERMINAL .. ' --dir="$(terminal-cwd)"'))
-bind(M .. ' + ALT + Return', 'Tmux', exec(TERMINAL .. ' --dir="$(terminal-cwd)" tmux new'))
+bind(M .. ' + ALT + Return', 'Herdr', exec(TERMINAL .. ' --dir="$(terminal-cwd)" herdr'))
 bind(M .. ' + SHIFT + Return', 'Browser', exec(BROWSER))
 bind(M .. ' + SHIFT + B', 'Browser', exec(BROWSER))
 bind(M .. ' + SHIFT + ALT + B', 'Browser (private)', exec(BROWSER .. ' --private'))
-bind(M .. ' + SHIFT + F', 'File manager', app 'nautilus --new-window')
-bind(M .. ' + ALT + SHIFT + F', 'File manager (cwd)', exec(APP .. 'nautilus --new-window "$(terminal-cwd)"'))
+bind(M .. ' + SHIFT + F', 'File manager', app 'luciole')
+bind(M .. ' + ALT + SHIFT + F', 'File manager (yazi)', exec(TERMINAL .. ' --dir="$(terminal-cwd)" yazi'))
 bind(M .. ' + SHIFT + M', 'Music', exec 'launch-or-focus spotify')
 bind(M .. ' + SHIFT + ALT + M', 'Music TUI', exec 'launch-or-focus-tui cliamp')
 bind(M .. ' + SHIFT + N', 'Editor', exec 'launch-editor')
@@ -104,6 +104,11 @@ bind('XF86PowerOff', 'Session menu', noctalia 'panel-toggle session')
 bind(M .. ' + CTRL + L', 'Lock screen', exec 'lock-screen')
 bind(M .. ' + Z', 'Noctalia settings', noctalia 'settings-toggle')
 bind(M .. ' + A', 'Control center', noctalia 'panel-toggle control-center')
+-- https://docs.noctalia.dev/noctalia/control-center/?section=sidebar-tabs#sidebar-tabs
+bind(M .. ' + CTRL + B', 'Bluetooth controls', noctalia 'panel-toggle control-center bluetooth')
+bind(M .. ' + CTRL + W', 'Wifi controls', noctalia 'panel-toggle control-center network')
+bind(M .. ' + CTRL + ALT + B', 'Battery controls', noctalia 'panel-toggle control-center power')
+bind(M .. ' + CTRL + A', 'Audio controls', noctalia 'panel-toggle control-center audio')
 bind(M .. ' + SHIFT + W', 'Wallpaper picker', noctalia 'panel-toggle wallpaper')
 bind(M .. ' + K', 'Keybinds cheatsheet', noctalia 'panel-toggle kenn/keybind-cheatsheet:cheatsheet')
 
@@ -127,11 +132,11 @@ bind('ALT + SHIFT + Tab', 'Window switcher (back)', noctalia 'window-switcher ho
 ----------------------------------------------------------------------
 
 bind(M .. ' + CTRL + ALT + T', 'Show time', exec [[notify-send -u low "    $(date +"%A %H:%M  ·  %d %B %Y  ·  Week %V")"]])
-bind(M .. ' + CTRL + ALT + B', 'Show battery', exec [[notify-send -u low "$(battery-status)"]])
-bind(M .. ' + CTRL + A', 'Audio controls', exec 'launch-or-focus-tui wiremix')
-bind(M .. ' + CTRL + B', 'Bluetooth controls', exec 'rfkill unblock bluetooth && launch-or-focus-tui bluetui')
-bind(M .. ' + CTRL + W', 'Wifi controls', exec 'rfkill unblock wifi && launch-or-focus-tui nmtui')
-bind(M .. ' + CTRL + T', 'Activity', exec 'launch-or-focus-tui btop')
+-- bind(M .. ' + CTRL + ALT + B', 'Show battery', exec [[notify-send -u low "$(battery-status)"]])
+-- bind(M .. ' + CTRL + A', 'Audio controls', exec 'launch-or-focus-tui wiremix')
+-- bind(M .. ' + CTRL + B', 'Bluetooth controls', exec 'rfkill unblock bluetooth && launch-or-focus-tui bluetui')
+-- bind(M .. ' + CTRL + W', 'Wifi controls', exec 'rfkill unblock wifi && launch-or-focus-tui nmtui')
+-- bind(M .. ' + CTRL + T', 'Activity', exec 'launch-or-focus-tui btop')
 
 ----------------------------------------------------------------------
 -- Capture
